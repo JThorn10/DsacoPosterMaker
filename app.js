@@ -52,7 +52,7 @@ photoUpload.addEventListener('change', (event) => {
     const file = event.target.files[0];
     if (file) {
         // Update the text to show the filename
-        fileNameDisplay.textContent = file.name; 
+        fileNameDisplay.textContent = file.name;
 
         const reader = new FileReader();
         // ... rest of the code remains the same
@@ -105,9 +105,9 @@ downloadButton.addEventListener('click', () => {
 function populateIncentiveLevel() {
     const urlParams = new URLSearchParams(window.location.search);
     const levelIndex = urlParams.get('level');
-    
+
     const levelNumber = parseInt(levelIndex, 10);
-    
+
     if (levelNumber > 0 && levelNumber <= incentiveLevels.length) {
         const incentiveLevel = incentiveLevels[levelNumber - 1];
         const fullIncentiveLevel = incentiveLevel + ' Incentive Level';
@@ -132,24 +132,24 @@ function drawPoster() {
         // The photo area is centered in the top 85% of the canvas
         const photoAreaX = (canvas.width * 0.15) / 2; // Approximate start of the visual frame
         const photoAreaY = (canvas.height - frameAreaHeight) / 2; // Adjust for the text bar at the bottom
-        
+
         ctx.fillRect(0, 0, canvas.width, frameAreaHeight); // Fill the top 85% of the canvas
 
         // Draw the instruction text
         ctx.fillStyle = '#666666'; // Dark grey text
-        ctx.font = '600 200px Montserrat'; 
+        ctx.font = '600 200px Montserrat';
         ctx.textAlign = 'center';
         ctx.fillText('YOUR PHOTO WILL UPLOAD HERE', canvas.width / 2, canvas.height * 0.4);
-        
-        ctx.font = '150px Montserrat'; 
+
+        ctx.font = '150px Montserrat';
         ctx.fillText('Use the Zoom/Position controls to fill the frame.', canvas.width / 2, canvas.height * 0.55);
     }
-    
+
     // 2. Draw the user's photo (Draws over the instruction if userPhoto exists)
     if (userPhoto) {
         const photoAspectRatio = userPhoto.width / userPhoto.height;
         const frameAreaWidth = canvas.width;
-        
+
         let photoDisplayWidth, photoDisplayHeight;
 
         if (photoAspectRatio > 1) {
@@ -162,10 +162,10 @@ function drawPoster() {
 
         const photoXPos = ((canvas.width - photoDisplayWidth) / 2) + photoX;
         const photoYPos = ((frameAreaHeight - photoDisplayHeight) / 2) + photoY;
-        
+
         ctx.drawImage(userPhoto, photoXPos, photoYPos, photoDisplayWidth, photoDisplayHeight);
     }
-    
+
     // 3. Draw the frame image on top of everything
     ctx.drawImage(frameImage, 0, 0, canvas.width, canvas.height);
 
@@ -173,16 +173,16 @@ function drawPoster() {
     const teamName = teamNameInput.value.toUpperCase();
     if (teamName) {
         ctx.fillStyle = NAME_COLOR;
-        
-        let fontSize = 480; 
+
+        let fontSize = 480;
         let textWidth;
         const margin = 0.1;
-        const availableWidth = canvas.width * (1 - margin); 
+        const availableWidth = canvas.width * (1 - margin);
 
         do {
             ctx.font = `900 ${fontSize}px Montserrat`;
             textWidth = ctx.measureText(teamName).width;
-            
+
             if (textWidth > availableWidth) {
                 fontSize -= 5;
             }
@@ -196,8 +196,8 @@ function drawPoster() {
     const incentiveLevel = incentiveLevelInput.value.toUpperCase();
     if (incentiveLevel) {
         ctx.fillStyle = INCENTIVE_COLOR;
-        ctx.font = `600 295px Montserrat`; 
+        ctx.font = `600 295px Montserrat`;
         ctx.textAlign = 'center';
-        ctx.fillText(incentiveLevel, canvas.width / 2, canvas.height * 0.928); 
+        ctx.fillText(incentiveLevel, canvas.width / 2, canvas.height * 0.928);
     }
 }

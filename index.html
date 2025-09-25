@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,62 +18,73 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            color: #1f60ad; /* FINAL FIX: Set all default text color */
+            color: #1f60ad;
+            /* FINAL FIX: Set all default text color */
         }
+
         #sidebar {
             display: flex;
-            flex-direction: column; 
+            flex-direction: column;
             align-items: stretch;
             width: 100%;
         }
+
         .logo-container {
             margin-bottom: 20px;
             padding: 20px;
             background-color: white;
             border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             width: 100%;
             box-sizing: border-box;
         }
+
         .logo-container img {
             display: block;
             width: 100%;
             height: auto;
         }
+
         #controls {
-    margin-bottom: 20px;
-    padding: 20px;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Ensures the wrapper is centered within controls */
-    width: 100%;
-    box-sizing: border-box;
-    flex-shrink: 0;
-}
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Ensures the wrapper is centered within controls */
+            width: 100%;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
         #controls h2 {
             /* Default style */
             margin-top: 0;
             margin-bottom: 15px;
             text-align: center;
         }
-        #controls input, #controls button {
+
+        #controls input,
+        #controls button {
             margin: 5px;
             padding: 8px;
             border-radius: 4px;
             border: 1px solid #ccc;
         }
+
         canvas {
             border: 2px solid #ccc;
             background-color: white;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             width: 100%;
             height: auto;
             aspect-ratio: 1 / 1;
             max-width: 100%;
         }
+
         /* Media query for wider screens (desktop/landscape tablets) */
         @media (min-width: 1024px) {
             body {
@@ -80,77 +92,93 @@
                 align-items: flex-start;
                 justify-content: center;
                 height: 100vh;
-                padding-top: 20px; 
+                padding-top: 20px;
                 padding-bottom: 20px;
             }
+
             #controls h2 {
-                white-space: nowrap; 
+                white-space: nowrap;
                 margin: 0 10px 15px 10px;
-                font-size: 19px; 
+                font-size: 19px;
             }
+
             #sidebar {
                 margin-right: 20px;
                 position: sticky;
                 top: 20px;
-                width: 340px; 
+                width: 340px;
                 min-width: 340px;
                 max-width: 340px;
             }
+
             #controls {
                 align-items: center;
                 margin-bottom: 0;
                 width: 100%;
             }
+
             .logo-container {
                 margin-bottom: 20px;
                 width: 100%;
             }
+
             canvas {
                 max-width: 60vh;
-                margin-top: 0; 
+                margin-top: 0;
             }
 
         }
-/* New CSS for the custom file input button */
-.file-input-wrapper {
-    display: flex; /* Changed to flex */
-    flex-direction: column; /* Stack the button and text */
-    align-items: center; /* FIX: Centers the button and the text (fileNameDisplay) */
-    margin-bottom: 10px;
-    margin-top: 5px;
-}
-.file-input-wrapper input[type="file"] {
-    position: absolute; /* Hide the default button */
-    opacity: 0;
-    width: 0.1px;
-    height: 0.1px;
-    overflow: hidden;
-    z-index: -1;
-}
-#photoUploadLabel {
-    /* Style the label to look like a button */
-    display: inline-block;
-    padding: 8px 15px;
-    background-color: #1f60ad; /* Use your brand color for the button */
-    color: white;
-    border-radius: 4px;
-    cursor: pointer;
-    font-weight: 700;
-    transition: background-color 0.2s;
-    text-transform: uppercase;
-}
-#photoUploadLabel:hover {
-    background-color: #164377;
-}
-#fileNameDisplay {
-    display: block;
-    font-size: 0.9em;
-    margin-top: 5px;
-    text-align: center; /* Explicitly center the text just in case */
-}
 
+        /* New CSS for the custom file input button */
+        .file-input-wrapper {
+            display: flex;
+            /* Changed to flex */
+            flex-direction: column;
+            /* Stack the button and text */
+            align-items: center;
+            /* FIX: Centers the button and the text (fileNameDisplay) */
+            margin-bottom: 10px;
+            margin-top: 5px;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            /* Hide the default button */
+            opacity: 0;
+            width: 0.1px;
+            height: 0.1px;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        #photoUploadLabel {
+            /* Style the label to look like a button */
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #1f60ad;
+            /* Use your brand color for the button */
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background-color 0.2s;
+            text-transform: uppercase;
+        }
+
+        #photoUploadLabel:hover {
+            background-color: #164377;
+        }
+
+        #fileNameDisplay {
+            display: block;
+            font-size: 0.9em;
+            margin-top: 5px;
+            text-align: center;
+            /* Explicitly center the text just in case */
+        }
     </style>
 </head>
+
 <body>
     <div id="sidebar">
         <div class="logo-container">
@@ -165,7 +193,7 @@
                 <label for="photoUpload" id="photoUploadLabel">Choose Photo</label>
                 <span id="fileNameDisplay">No photo chosen</span>
             </div>
-            
+
             <input type="hidden" id="incentiveLevelInput">
             <label for="scaleSlider">Zoom Image:</label>
             <input type="range" id="scaleSlider" min="0.25" max="1.75" step="0.01" value="0.5">
@@ -174,7 +202,7 @@
             <label for="yPosSlider">Vertical Position:</label>
             <input type="range" id="yPosSlider" min="-3000" max="3000" step="1" value="0">
             <button id="downloadButton">Download Poster</button>
-            
+
             <p id="downloadNote" style="font-size: 0.85em; color: #cc0000; margin-top: 10px; text-align: center;">
                 *Note: Download time may take 1-2 minutes for the high-resolution file.
             </p>
@@ -186,4 +214,5 @@
     <script src="app.js"></script>
 
 </body>
+
 </html>
