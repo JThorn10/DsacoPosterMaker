@@ -141,8 +141,8 @@ function drawPoster() {
         ctx.textAlign = 'center';
         ctx.fillText('YOUR PHOTO WILL UPLOAD HERE', canvas.width / 2, canvas.height * 0.4);
 
-        ctx.font = '150px Montserrat';
-        ctx.fillText('Use the Zoom/Position controls to fill the frame.', canvas.width / 2, canvas.height * 0.55);
+        //ctx.font = '150px Montserrat';
+        //ctx.fillText('Use the Zoom/Position controls to fill the frame.', canvas.width / 2, canvas.height * 0.55);
     }
 
     // 2. Draw the user's photo (Draws over the instruction if userPhoto exists)

@@ -13,40 +13,68 @@
             font-family: 'Montserrat', Arial, sans-serif;
             background-color: #f0f0f0;
             margin: 0;
-            padding: 20px;
+            padding: 0;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
             align-items: center;
             color: #1f60ad;
-            /* FINAL FIX: Set all default text color */
         }
-
-        #sidebar {
+        #page-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            padding: 20px;
+        }
+        #logo-footer {
+            width: 100%;
+            padding: 20px 0;
+            display: flex; /* FIX 1: Make visible in portrait layout */
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff; /* FIX 2: Set background to white */
+            border-top: 1px solid #ddd; /* Keep the top border */
+        }
+        #app-main-content {
             display: flex;
             flex-direction: column;
-            align-items: stretch;
+            align-items: center;
             width: 100%;
         }
-
-        .logo-container {
+        #app-heading {
+            margin-top: 0;
             margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5em;
+        }
+        #sidebar-heading {
+            display: none;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5em;
+        }
+        #sidebar {
+            width: 100%;
+            display: flex;
+            flex-direction: column; 
+            align-items: stretch;
+        }
+        .logo-container {
             padding: 20px;
             background-color: white;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             width: 100%;
             box-sizing: border-box;
+            text-align: center;
         }
-
         .logo-container img {
-            display: block;
-            width: 100%;
+            display: inline-block; 
+            max-width: 80%;
             height: auto;
         }
-
+        /* Controls and Sub-sections */
         #controls {
-            margin-bottom: 20px;
             padding: 20px;
             background-color: white;
             border-radius: 8px;
@@ -54,27 +82,63 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            /* Ensures the wrapper is centered within controls */
             width: 100%;
             box-sizing: border-box;
-            flex-shrink: 0;
         }
-
-        #controls h2 {
-            /* Default style */
+        #photo-controls {
+            width: 100%;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* DOWNLOAD DIVIDER */
+        #download-section { 
+            width: 100%;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #photo-controls h3 {
             margin-top: 0;
+            margin-bottom: 5px;
+        }
+        #photo-controls p {
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            text-align: center;
+        }
+        /* General Input Styles */
+        #controls input[type="text"] {
+            width: 80%;
+            padding: 10px;
             margin-bottom: 15px;
             text-align: center;
         }
-
-        #controls input,
-        #controls button {
-            margin: 5px;
-            padding: 8px;
-            border-radius: 4px;
-            border: 1px solid #ccc;
+        #controls input[type="range"] {
+            width: 80%;
+            margin-bottom: 10px;
         }
-
+        #controls label {
+            margin-top: 5px;
+        }
+        #controls button {
+            width: 80%;
+            margin-top: 15px;
+            padding: 10px;
+            font-weight: 700;
+            background-color: #1f60ad;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
         canvas {
             border: 2px solid #ccc;
             background-color: white;
@@ -83,133 +147,165 @@
             height: auto;
             aspect-ratio: 1 / 1;
             max-width: 100%;
+            margin-bottom: 20px; 
         }
-
-        /* Media query for wider screens (desktop/landscape tablets) */
-        @media (min-width: 1024px) {
-            body {
-                flex-direction: row;
-                align-items: flex-start;
-                justify-content: center;
-                height: 100vh;
-                padding-top: 20px;
-                padding-bottom: 20px;
-            }
-
-            #controls h2 {
-                white-space: nowrap;
-                margin: 0 10px 15px 10px;
-                font-size: 19px;
-            }
-
-            #sidebar {
-                margin-right: 20px;
-                position: sticky;
-                top: 20px;
-                width: 340px;
-                min-width: 340px;
-                max-width: 340px;
-            }
-
-            #controls {
-                align-items: center;
-                margin-bottom: 0;
-                width: 100%;
-            }
-
-            .logo-container {
-                margin-bottom: 20px;
-                width: 100%;
-            }
-
-            canvas {
-                max-width: 60vh;
-                margin-top: 0;
-            }
-
-        }
-
-        /* New CSS for the custom file input button */
+        /* File Input Wrapper (Choose Photo) */
         .file-input-wrapper {
             display: flex;
-            /* Changed to flex */
             flex-direction: column;
-            /* Stack the button and text */
             align-items: center;
-            /* FIX: Centers the button and the text (fileNameDisplay) */
-            margin-bottom: 10px;
-            margin-top: 5px;
+            margin-bottom: 15px;
         }
-
         .file-input-wrapper input[type="file"] {
-            position: absolute;
-            /* Hide the default button */
+            position: absolute; 
             opacity: 0;
             width: 0.1px;
             height: 0.1px;
             overflow: hidden;
             z-index: -1;
         }
-
         #photoUploadLabel {
-            /* Style the label to look like a button */
             display: inline-block;
             padding: 8px 15px;
-            background-color: #1f60ad;
-            /* Use your brand color for the button */
+            background-color: #1f60ad; 
             color: white;
             border-radius: 4px;
             cursor: pointer;
             font-weight: 700;
             transition: background-color 0.2s;
             text-transform: uppercase;
+            margin-bottom: 5px;
         }
-
         #photoUploadLabel:hover {
             background-color: #164377;
         }
-
         #fileNameDisplay {
             display: block;
             font-size: 0.9em;
             margin-top: 5px;
             text-align: center;
-            /* Explicitly center the text just in case */
+        }
+    
+        /* ********** LANDSCAPE MEDIA QUERY ********** */
+        @media (min-width: 1024px) {
+            body {
+                height: 100vh;
+                padding: 20px; 
+                position: relative;
+            }
+            #page-wrapper {
+                display: flex;
+                flex-direction: row; 
+                align-items: flex-start;
+                justify-content: center;
+                width: 100%;
+                height: 100%;
+            }
+            #app-heading {
+                display: none; 
+            }
+            #sidebar-heading {
+                display: block; 
+                white-space: nowrap; 
+                margin: 0 10px 15px 10px; 
+                font-size: 19px; 
+            }
+            #app-main-content {
+                flex-direction: row;
+                align-items: flex-start;
+                width: 100%;
+            }
+            #sidebar {
+                flex-shrink: 0;
+                position: sticky;
+                top: 20px;
+                width: 340px;
+                margin-right: 20px;
+                order: 1; 
+                height: calc(100vh - 40px);
+            }
+            canvas {
+                order: 2; 
+                margin-bottom: 0;
+                height: calc(100vh - 40px);
+                width: auto; 
+                max-width: none;
+                max-height: none; 
+            }
+            /* Footer/Logo Styling */
+            #logo-footer {
+                display: flex; 
+                justify-content: center;
+                align-items: center;
+                position: relative; /* Changed from fixed to relative */
+                padding: 10px 0;
+                width: 100%;
+                z-index: 100;
+                background-color: #ffffff; /* Set background to white */
+                border-top: 1px solid #ddd;
+            }
+            .logo-container {
+                width: 300px; 
+                box-shadow: none; 
+                border-radius: 0;
+                margin-bottom: 0;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div id="sidebar">
-        <div class="logo-container">
-            <img src="DSACO_logo_Horizontal_RGB.png" alt="DSACO Logo">
-        </div>
+    <div id="page-wrapper">
 
-        <div id="controls">
-            <h2>Buddy Walk Poster Creator</h2>
-            <input type="text" id="teamNameInput" placeholder="Enter Team Name">
-            <div class="file-input-wrapper">
-                <input type="file" id="photoUpload" accept="image/*">
-                <label for="photoUpload" id="photoUploadLabel">Choose Photo</label>
-                <span id="fileNameDisplay">No photo chosen</span>
+        <div id="app-main-content">
+
+            <h2 id="app-heading">Buddy Walk Poster Creator</h2>
+
+            <canvas id="posterCanvas"></canvas>
+
+            <div id="sidebar">
+
+                <h2 id="sidebar-heading">Buddy Walk Poster Creator</h2>
+
+                <div id="controls">
+                    <input type="text" id="teamNameInput" placeholder="Enter Team Name">
+
+                    <div class="file-input-wrapper">
+                        <input type="file" id="photoUpload" accept="image/*">
+                        <label for="photoUpload" id="photoUploadLabel">Choose Photo</label>
+                        <span id="fileNameDisplay">No photo chosen</span>
+                    </div>
+
+                    <div id="photo-controls">
+                        <h3>Photo Controls</h3>
+                        <p>Use the controls below to properly zoom and position your photo to fill the frame.</p>
+                        <label for="scaleSlider">Zoom Image:</label>
+                        <input type="range" id="scaleSlider" min="0.25" max="1.75" step="0.01" value="0.5">
+                        <label for="xPosSlider">Horizontal Position:</label>
+                        <input type="range" id="xPosSlider" min="-3000" max="3000" step="1" value="0">
+                        <label for="yPosSlider">Vertical Position:</label>
+                        <input type="range" id="yPosSlider" min="-3000" max="3000" step="1" value="0">
+                    </div>
+
+                    <div id="download-section">
+                        <input type="hidden" id="incentiveLevelInput">
+                        <button id="downloadButton">Download Poster</button>
+
+                        <p id="downloadNote"
+                            style="font-size: 0.85em; color: #cc0000; margin-top: 10px; text-align: center;">
+                            *Note: Download time may take 1-2 minutes for the high-resolution file.
+                        </p>
+                    </div>
+                </div>
             </div>
-
-            <input type="hidden" id="incentiveLevelInput">
-            <label for="scaleSlider">Zoom Image:</label>
-            <input type="range" id="scaleSlider" min="0.25" max="1.75" step="0.01" value="0.5">
-            <label for="xPosSlider">Horizontal Position:</label>
-            <input type="range" id="xPosSlider" min="-3000" max="3000" step="1" value="0">
-            <label for="yPosSlider">Vertical Position:</label>
-            <input type="range" id="yPosSlider" min="-3000" max="3000" step="1" value="0">
-            <button id="downloadButton">Download Poster</button>
-
-            <p id="downloadNote" style="font-size: 0.85em; color: #cc0000; margin-top: 10px; text-align: center;">
-                *Note: Download time may take 1-2 minutes for the high-resolution file.
-            </p>
         </div>
     </div>
 
-    <canvas id="posterCanvas"></canvas>
+    <div id="logo-footer">
+        <div class="logo-container">
+            <img src="DSACO_logo_Horizontal_RGB.png" alt="DSACO Logo">
+        </div>
+    </div>
 
     <script src="app.js"></script>
 
